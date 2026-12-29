@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#171a1c" />
+  <title>Payload: Dustline — Class-based Arena</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game"></canvas>
+    <div id="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">⚒</span><span>DUSTLINE <small>ARENA</small></span></div>
+      <div class="match"><span class="live-dot"></span> MATCH IN PROGRESS <b id="match-clock">08:00</b></div>
+      <button id="sound-btn" class="icon-btn" aria-label="Toggle sound">♫</button>
+    </header>
+    <section class="objective" aria-live="polite">
+      <div class="objective-label"><span class="diamond">◆</span> CONTROL POINT <span class="point-name">· THE DEPOT</span></div>
+      <div class="capture-track"><div id="capture-fill"></div><span class="track-center"></span></div>
+      <div class="objective-status" id="objective-status">CONTESTED</div>
+    </section>
+    <aside class="team-score blue-score"><i></i><strong id="blue-score">0</strong><small>BLU</small></aside>
+    <aside class="team-score red-score"><i></i><strong id="red-score">0</strong><small>RED</small></aside>
+    <div id="crosshair" class="crosshair"><i></i><i></i><i></i><i></i></div>
+    <section class="center-message" id="center-message"></section>
+    <section class="hud-bottom">
+      <div class="health-card"><div class="hud-label">VITALS</div><div class="health-row"><span class="heart">✚</span><strong id="health-value">125</strong><span class="health-max">/ 125</span></div><div class="health-line"><i id="health-fill"></i></div></div>
+      <div class="ability-row"><button id="ability-btn" class="ability"><kbd>Q</kbd><span>CLASS<br>ABILITY</span></button><button id="jump-btn" class="jump-touch"><span>↑</span><small>JUMP</small></button></div>
+      <div class="weapon-card"><div class="weapon-name" id="weapon-name">SCATTERGUN</div><div class="ammo-row"><strong id="ammo-value">6</strong><span id="ammo-reserve">/ 32</span><button id="reload-btn" title="Reload (R)">⟳</button></div><div class="weapon-hint" id="weapon-hint">LMB FIRE <span>·</span> R RELOAD</div></div>
+    </section>
+    <div class="kill-feed" id="kill-feed"></div>
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="joystick" id="joystick"><div class="stick" id="stick"></div></div>
+      <div class="look-zone" id="look-zone"></div>
+      <div class="mobile-actions"><button id="fire-btn" class="fire-btn">FIRE</button><button id="mobile-reload">⟳</button></div>
+    </div>
+    <footer class="desktop-hints"><span><kbd>WASD</kbd> MOVE</span><span><kbd>MOUSE</kbd> AIM</span><span><kbd>CLICK</kbd> FIRE</span><span><kbd>1–9</kbd> CHANGE CLASS</span><span><kbd>ESC</kbd> PAUSE</span></footer>
+    <section id="welcome" class="modal-screen">
+      <div class="intro-card">
+        <div class="eyebrow">A CLASS-BASED TEAM SHOOTER</div>
+        <h1>THE <em>DEPOT</em></h1>
+        <p>Two crews. One control point. Your squad is counting on you.</p>
+        <div class="team-picker"><button class="team-choice selected" data-team="blue"><i></i><span>JOIN BLU</span><small>DEFEND THE DEPOT</small></button><button class="team-choice" data-team="red"><i></i><span>JOIN RED</span><small>TAKE THE DEPOT</small></button></div>
+        <h2>CHOOSE YOUR CLASS <span>· 9 ROLES</span></h2>
+        <div id="class-grid" class="class-grid"></div>
+        <button id="start-btn" class="primary-btn">DEPLOY TO BATTLE <span>→</span></button>
+        <div class="modal-foot">DESKTOP: WASD + MOUSE &nbsp;·&nbsp; MOBILE: LEFT STICK + DRAG TO AIM</div>
+      </div>
+    </section>
+    <section id="pause-screen" class="modal-screen hidden">
+      <div class="pause-card"><div class="eyebrow">FIELD ORDERS</div><h1>PAUSED</h1><p>Take a breath, mercenary.</p><button id="resume-btn" class="primary-btn">BACK TO THE FIGHT <span>→</span></button><button id="change-class-btn" class="secondary-btn">CHANGE CLASS</button></div>
+    </section>
+    <section id="class-screen" class="modal-screen hidden">
+      <div class="intro-card class-select-card"><button id="close-class" class="close-btn">×</button><div class="eyebrow">REINFORCEMENTS</div><h1>CHANGE <em>CLASS</em></h1><div id="class-grid-respawn" class="class-grid"></div><p class="modal-foot">Changing class restores your health and ammunition.</p></div>
+    </section>
+    <div id="toast" class="toast"></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
