@@ -12,7 +12,7 @@ const CLASS_DATA=[
  {name:'SNIPER',role:'LONG-RANGE PICK',hp:125,speed:5.7,weapon:'Sniper Rifle',ammo:1,reserve:20,damage:95,rate:1.05,color:'#7cae83',ability:'ZOOM SHOT'},
  {name:'SPY',role:'SILENT INFILTRATOR',hp:125,speed:6.2,weapon:'Revolver',ammo:6,reserve:24,damage:34,rate:.56,color:'#9b8cb0',ability:'CLOAK'}
 ];
-let selectedClass=0,team='blue',started=false,paused=false,gameOver=false,playerHP=125,ammo=6,reserve=32,scoreBlue=0,scoreRed=0,remaining=480,capture=0,shootHeld=false,fireCooldown=0,abilityTime=0,reloadTime=0,mouseLocked=false,gameTime=0,respawnTime=0;
+let selectedClass=8,team='blue',started=false,paused=false,gameOver=false,playerHP=125,ammo=6,reserve=24,scoreBlue=0,scoreRed=0,remaining=480,capture=0,shootHeld=false,fireCooldown=0,abilityTime=0,reloadTime=0,mouseLocked=false,gameTime=0,respawnTime=0;
 const keys={};
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9ca9a5);scene.fog=new THREE.Fog(0x9ca9a5,45,115);
 const camera=new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.1,180);camera.position.set(0,1.65,20);camera.rotation.order='YXZ';
@@ -150,6 +150,6 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(.04,clock.ge
 const clock=new THREE.Clock();
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))}window.addEventListener('resize',resize);
 // Set initial weapon, class vitals and team-facing direction.
-configureClass(0);yaw=0;camera.position.set(player.position.x,1.65,player.position.z);updateScore();animate();
+configureClass(8);yaw=0;camera.position.set(player.position.x,1.65,player.position.z);updateScore();animate();
 
 
