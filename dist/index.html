@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>Chess</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <main class="app">
+    <aside class="side left-side">
+      <header class="brand"><div class="brand-mark">♔</div><span>CHESS</span></header>
+      <section class="player player-top">
+        <div class="avatar"><span id="topAvatar">♚</span></div>
+        <div class="player-meta"><strong id="topName">Black</strong><div class="rating">1200 <span class="dot"></span></div></div>
+        <div class="captured" id="topCaptured"></div>
+      </section>
+      <div class="divider"></div>
+      <section class="board-wrap">
+        <div class="board" id="board"></div>
+      </section>
+      <section class="player player-bottom">
+        <div class="avatar"><span id="bottomAvatar">♙</span></div>
+        <div class="player-meta"><strong id="bottomName">White</strong><div class="rating">1200 <span class="dot online"></span></div></div>
+        <div class="captured" id="bottomCaptured"></div>
+      </section>
+    </aside>
+
+    <aside class="side right-side">
+      <div class="clock-row">
+        <div class="clock active" id="clockWhite"><div class="clock-label">WHITE</div><div class="time" id="timeWhite">10:00</div></div>
+        <div class="clock" id="clockBlack"><div class="clock-label">BLACK</div><div class="time" id="timeBlack">10:00</div></div>
+      </div>
+      <div class="status" id="status">White to move</div>
+      <div class="history-head"><span>MOVES</span><button id="flipBtn" title="Flip board">⇅</button></div>
+      <div class="move-list" id="moveList"></div>
+      <div class="actions">
+        <button id="undoBtn">↶ <span>Undo</span></button>
+        <button id="resetBtn">↻ <span>New game</span></button>
+      </div>
+    </aside>
+  </main>
+  <div class="promotion" id="promotion"><div class="promotion-card"><strong>Promote pawn</strong><div id="promotionOptions"></div></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
